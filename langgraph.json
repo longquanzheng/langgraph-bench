@@ -2,7 +2,18 @@
   "dependencies": ["."],
   "graphs": {
     "agent": "./src/benchmark_agent/graph.py:make_graph",
-    "async_agent": "./src/benchmark_agent/async_graph.py:make_graph"
+    "async_agent": "./src/benchmark_agent/async_graph.py:make_graph",
+    "time_travel_repro": "./src/benchmark_agent/time_travel_repro.py:graph",
+    "tt_linear_no_interrupt": "./src/benchmark_agent/time_travel_cases.py:linear_no_interrupt_graph",
+    "tt_single_interrupt": "./src/benchmark_agent/time_travel_cases.py:single_interrupt_graph",
+    "tt_sequential_interrupts": "./src/benchmark_agent/time_travel_cases.py:sequential_interrupts_graph",
+    "tt_multi_interrupts_one_node": "./src/benchmark_agent/time_travel_cases.py:multi_interrupts_one_node_graph",
+    "tt_subgraph_no_interrupt": "./src/benchmark_agent/time_travel_cases.py:subgraph_no_interrupt_graph",
+    "tt_subgraph_with_interrupt": "./src/benchmark_agent/time_travel_cases.py:subgraph_with_interrupt_graph",
+    "tt_subgraph_two_interrupts": "./src/benchmark_agent/time_travel_cases.py:subgraph_two_interrupts_graph",
+    "tt_nested_3_levels": "./src/benchmark_agent/time_travel_cases.py:nested_3_levels_graph",
+    "tt_parallel_subgraphs": "./src/benchmark_agent/time_travel_cases.py:parallel_subgraphs_graph",
+    "tt_subgraph_in_loop": "./src/benchmark_agent/time_travel_cases.py:subgraph_in_loop_graph"
   },
   "env": ".env"
 }
