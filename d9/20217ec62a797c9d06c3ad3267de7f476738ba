@@ -1,0 +1,42 @@
+docker-compose.postgres.yml
+  s_c4fa7ccfd0e4bb::t_3cd537a41f03da 1-12
+pyproject.toml
+  s_c4fa7ccfd0e4bb::t_674eb8994d8882 1-14
+langgraph.json
+  s_c4fa7ccfd0e4bb::t_b8dc22922e804f 3
+.gitignore
+  s_c4fa7ccfd0e4bb::t_ba67a14c50dd07 1-4
+.dockerignore
+  s_c4fa7ccfd0e4bb::t_8336747c22abf0 1-5
+README.md
+  s_c4fa7ccfd0e4bb::t_d86e14df3c4d18 66-68,71,77-78,82-86
+  s_c4fa7ccfd0e4bb::t_49d3a52fcaf886 100-102,107-108
+  s_c4fa7ccfd0e4bb::t_7c2e8810becdff 87,119-137
+  s_6ff6b6ce801237::t_d0284c9dd82f2e 88
+.env.example
+  s_c4fa7ccfd0e4bb::t_619fe52bcdcb7f 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.8",
+  "base_commit_sha": "d920217ec62a797c9d06c3ad3267de7f476738ba",
+  "prompts": {},
+  "sessions": {
+    "s_6ff6b6ce801237": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7b27a0d6-de1b-4c61-aedf-e5eb7c917716",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Quanzheng Long <long@langchain.dev>"
+    },
+    "s_c4fa7ccfd0e4bb": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "4840e0e8-cab8-480b-85bd-1580e3cb60c6",
+        "model": "default"
+      },
+      "human_author": "Quanzheng Long <long@langchain.dev>"
+    }
+  }
+}
