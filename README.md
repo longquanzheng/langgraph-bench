@@ -63,16 +63,27 @@ the server drops it with none / `__start__` / a real node name). Message shape
 | File | Purpose |
 |---|---|
 | `graph.py` | Minimal 1-node graph whose only state is `messages: Annotated[list, add_messages]` |
-| `langgraph.json` | Graph config for `langgraph dev` / `langgraph up` |
+| `langgraph.json` | Graph config for `langgraph dev` / `langgraph up` / LangGraph Cloud deploy |
+| `pyproject.toml` | Package metadata required for `langgraph up` Docker build |
+| `.env.example` | Template for `LANGSMITH_API_KEY` (copy to `.env` locally; never commit `.env`) |
 | `repro_server.py` | Injects messages via the SDK against a server URL, prints the committed count |
 | `repro_library.py` | Same `update_state` against `PostgresSaver` and `InMemorySaver` directly (control) |
-| `requirements.txt` | Pinned versions |
+| `requirements.txt` | Pinned versions for local repro scripts |
 | `docker-compose.postgres.yml` | Throwaway Postgres for `repro_library.py` |
 
 ## How to reproduce
 
 ```bash
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
+```
+
+For local `langgraph up`, copy the env template and set your LangSmith key:
+
+```bash
+cp .env.example .env
+# edit .env and set LANGSMITH_API_KEY=...
 ```
 
 ### 1. Server, in-memory runtime — expect 2 ✅
@@ -86,13 +97,15 @@ python repro_server.py http://localhost:2024
 ### 2. Server, Postgres runtime — expect 0 ❌ (the bug)
 
 ```bash
-langgraph up             # builds + runs the server on Postgres (default :8123)
+langgraph up --port 8123 --wait
+# or pin the reported image:
+# langgraph up --port 8123 --api-version 0.11.0rc6 --wait
 python repro_server.py http://localhost:8123
 # committed messages after update_state = 0
 ```
 
-(`langgraph up` provisions its own Postgres and requires a LangSmith/LangGraph
-license key in the environment, same as any langgraph-api server.)
+(`langgraph up` provisions its own Postgres. Requires `LANGSMITH_API_KEY` in
+`.env` locally, or in the LangGraph Cloud deployment settings for remote deploy.)
 
 ### 3. Library control — both 2 ✅ (isolates the bug to the server)
 
@@ -102,6 +115,25 @@ python repro_library.py postgres://postgres:postgres@localhost:5432/postgres
 # InMemorySaver: committed messages = 2
 # PostgresSaver: committed messages = 2
 ```
+
+## Deploy (GitHub → LangGraph Cloud)
+
+This repo is a minimal LangGraph app with graph id `repro`. To deploy:
+
+1. Push to GitHub (`longquanzheng/langgraph-bench`).
+2. In LangGraph Cloud, create a deployment pointing at this repo/branch.
+3. Set `LANGSMITH_API_KEY` (or license key) in the deployment environment.
+4. After deploy, run the server repro against the deployment URL:
+
+```bash
+python repro_server.py https://<your-deployment-url>
+```
+
+Local Docker build prerequisites (handled by the files above):
+
+- `pyproject.toml` — lets `langgraph up` install the project in the API image
+- `langgraph.json` `"env": "./.env"` — loads local secrets for `langgraph up`
+- `.dockerignore` — keeps `.venv` out of the Docker build context
 
 ## Likely area
 
