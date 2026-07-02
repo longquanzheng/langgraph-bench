@@ -1,8 +1,0 @@
-{
-  "dependencies": ["."],
-  "graphs": {
-    "agent": "./src/benchmark_agent/graph.py:make_graph",
-    "async_agent": "./src/benchmark_agent/async_graph.py:make_graph"
-  },
-  "env": ".env"
-}
