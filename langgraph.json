@@ -1,0 +1,6 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "repro": "./graph.py:graph"
+  }
+}
